@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <title>Docker Lab Frontend</title>
+</head>
+<body>
+  <h1>Docker Compose Frontend</h1>
+  <button id="load">Перевірити API</button>
+  <pre id="out"></pre>
+  <script>
+    document.getElementById('load').onclick = async () => {
+      const res = await fetch('/api/health');
+      document.getElementById('out').textContent = JSON.stringify(await res.json(), null, 2);
+    };
+  </script>
+</body>
+</html>
